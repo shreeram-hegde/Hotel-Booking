@@ -1,7 +1,7 @@
 import stripe from "stripe";
 import Booking from "../models/Booking.js";
 
-export const stripeWebhook = async (req, res) => {
+export const stripeWebhooks = async (req, res) => {
     //Stripe Gateway Initiazlise
     const stripeInstance = new stripe(process.env.STRIPE_SECRET_KEY);
     const sig = req.headers['stripe-signature'];
@@ -12,7 +12,7 @@ export const stripeWebhook = async (req, res) => {
 
 
     }catch(error){
-        res.status(400).send(`Webhook Error: ${error.message}`)
+        return res.status(400).send(`Webhook Error: ${error.message}`)
     }
 
     if(event.type === "payment_intent.succeeded"){
