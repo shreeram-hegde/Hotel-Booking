@@ -1,10 +1,36 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Title from '../components/Title'
-import { userBookingsDummyData } from '../assets/assets'
 import { assets } from '../assets/assets'
+import { useAppContext } from '../context/AppContext'
 
 const MyBookings = () => {
-    const [bookings, setBookings] = useState(userBookingsDummyData);
+
+    const {axios, getToken, user, toast} = useAppContext();
+
+    const [bookings, setBookings] = useState([]);
+
+    const fetchUserBookings = async ()=> {
+        try{
+            const {data} = await axios.get('api/bookings/user', {
+                headers: {
+                    Authorization: `Bearer ${await getToken()}`
+                }
+            });
+            if(data.success){
+                setBookings(data.bookings);
+            }else{
+                toast.error(data.message);
+            }
+        }catch(e){
+            console.log(e.message);
+        }
+    }
+
+    useEffect(()=>{
+        if(user){
+            fetchUserBookings();
+        }
+    },[user]);
 
   return (
     <div className='py-28 md:pb-35 md:pt-32 px-4 md:px-16 lg:px-24 x1:px-32' >
