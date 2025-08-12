@@ -9,12 +9,17 @@ import hotelRouter from "./routes/hotelRoutes.js";
 import connectCloudinary from "./configs/cloudinary.js";
 import roomRouter from "./routes/roomRoutes.js";
 import bookingRouter from "./routes/bookingRoutes.js";
+import { stripeWebhook } from "./controllers/stripeWebhooks.js";
 
 connectDB();
 connectCloudinary();
 
 const app = express();
 app.use(cors())
+
+//API to listen to stripe webhooks
+
+app.post('api/stripe', express.raw({type: "application/json"}), stripeWebhook)
 
 //Middleware
 app.use(express.json());
