@@ -7,7 +7,9 @@ export const stripeWebhook = async (req, res) => {
     const sig = req.headers['stripe-signature'];
     let event;
     try{
-        event = stripeInstance.webhooks.constructEvent(request.body, sig, process.env.STIPE_WEBHOOK_SECRET);
+        event = stripeInstance.webhooks.constructEvent(req.body, sig, process.env.STIPE_WEBHOOK_SECRET);
+
+
 
     }catch(error){
         res.status(400).send(`Webhook Error: ${error.message}`)
@@ -29,6 +31,6 @@ export const stripeWebhook = async (req, res) => {
             paymentMethod: "Stripe"})
     }else{
         console.log("Unhandled event type: ", event.type);
-        response.json({received:true});
+        res.json({received:true});
     }
 }
