@@ -1,6 +1,6 @@
 import React from 'react'
 import Navbar from '../../components/hotelOwner/Navbar'
-import Sidebar from '../../components/hotelOwner/Sidebar'
+import Sidebar from '../../components/hotelOwner/sidebar'
 import { Outlet } from 'react-router-dom'
 
 const Layout = () => {
